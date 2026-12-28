@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VECORE — выбери, как жить компу</title>
+<meta name="description" content="VECORE — открытый твикер режимов GNOME и KDE Plasma в тёмно-зелёной палитре #0E1110 + #22E58B. Пресеты «Обычный» и «Игры», локальный аудит, автопилот, темы, расширения и райс-паки *.vecore.json.">
+<style>
+@font-face { font-family: "Marvin"; src: url("assets/Marvin.ttf") format("truetype"); font-display: swap; }
+:root {
+  --bg: #0E1110; --card: #151A18; --card-hover: #1B221F; --border: #232C28; --border-hover: #2F3B35;
+  --text: #E8EFEA; --white: #FFFFFF; --muted: #8B9A93; --hint: #5E6B64; --accent: #22E58B; --accent-bg: #122A20;
+  --warn: #E5C07B; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --jelly: cubic-bezier(.34, 1.56, .64, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Marvin", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; overflow-x: hidden; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+header { position: sticky; top: 0; z-index: 30; background: rgba(14,17,16,.93); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.nav { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 18px; letter-spacing: 2px; }
+.logo img { width: 30px; height: 30px; }
+.alpha { font-size: 10px; color: var(--accent); border: 1px solid var(--accent); background: var(--accent-bg); border-radius: 6px; padding: 3px 7px; letter-spacing: 1px; }
+.nav .links { margin-left: auto; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.nav .links a { color: var(--muted); font-size: 12px; }
+.nav .links a:hover { color: var(--white); text-decoration: none; }
+.langbtn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 9px; font-family: inherit; font-size: 11px; cursor: pointer; }
+.langbtn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+
+.hero { position: relative; padding: 64px 0 48px; overflow: hidden; }
+.blob { position: absolute; z-index: 0; width: 420px; height: 420px; border-radius: 42% 58% 61% 39% / 45% 42% 58% 55%; filter: blur(70px); opacity: .38; pointer-events: none; }
+.blob-a { top: -80px; right: 20px; background: radial-gradient(circle at 35% 35%, rgba(34,229,139,.9), rgba(34,229,139,0) 70%); animation: blob 16s ease-in-out infinite alternate; }
+.blob-b { bottom: -120px; left: 0; background: radial-gradient(circle at 50% 50%, rgba(90,167,255,.55), rgba(90,167,255,0) 70%); animation: blob 21s ease-in-out infinite alternate-reverse; }
+.hero > .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; align-items: center; }
+.hero > .wrap > * { min-width: 0; }
+.eyebrow { color: var(--muted); font-size: 11px; letter-spacing: 3px; margin-bottom: 12px; }
+h1 { color: var(--white); font-size: clamp(32px, 5vw, 54px); line-height: 1.06; margin: 0 0 16px; letter-spacing: 1px; }
+.lead { color: var(--text); font-size: 16px; max-width: 540px; margin: 0 0 24px; }
+.lead code, .sub code, p code, li code, td code { font-family: var(--mono); color: var(--accent); font-size: .92em; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-size: 13px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; cursor: pointer; transition: transform .45s var(--jelly), background .2s, border-color .2s, box-shadow .25s; }
+.btn:hover { background: var(--card-hover); border-color: var(--border-hover); text-decoration: none; transform: translateY(-2px); }
+.btn:active { transform: scale(.95, .92); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.08); }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+.badge { font-size: 10px; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--card); }
+.badge.green { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+.shot { border-radius: 18px; border: 1px solid var(--border); background: var(--card); padding: 8px; transition: transform .6s var(--jelly), border-color .25s; }
+.shot img { width: 100%; display: block; border-radius: 12px; }
+.shot.hero-shot:hover { transform: rotate(-1.2deg) scale(1.015); border-color: var(--accent); }
+.shot.hero-shot:active { transform: scale(.97, .95) rotate(.6deg); }
+
+section { padding: 44px 0; }
+h2 { color: var(--white); font-size: 26px; margin: 0 0 8px; letter-spacing: 1px; }
+.sub { color: var(--muted); margin: 0 0 22px; font-size: 13px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card { min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; transition: transform .5s var(--jelly), background .2s, border-color .2s; }
+.card:hover { background: var(--card-hover); border-color: var(--border-hover); transform: translateY(-3px); }
+.card:active { transform: scale(.985); }
+.card h3 { margin: 0 0 7px; color: var(--white); font-size: 15px; }
+.card p { margin: 0; color: var(--muted); font-size: 12px; }
+.card .ico { font-size: 19px; color: var(--accent); margin-bottom: 8px; }
+
+.cmd { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; font-family: var(--mono); font-size: 12px; color: var(--text); overflow-x: auto; white-space: pre; margin: 0 0 10px; max-width: 100%; }
+.cmd .c { color: var(--accent); }
+.cmd .d { color: var(--hint); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 14px; font-family: inherit; font-size: 12px; cursor: pointer; transition: transform .4s var(--jelly), background .2s, border-color .2s, color .2s; }
+.tab:hover { background: var(--card-hover); }
+.tab:active { transform: scale(.93, .9); }
+.tab.on { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.hidden { display: none !important; }
+
+.switcher { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 16px; align-items: start; }
+.switcher > * { min-width: 0; }
+.modebtns { display: flex; gap: 10px; margin-bottom: 12px; }
+.modebtn { flex: 1; background: var(--card); border: 2px solid var(--border); color: var(--text); border-radius: 16px; padding: 14px 12px; font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: transform .5s var(--jelly), background .25s, border-color .25s, color .25s, box-shadow .3s; will-change: transform; }
+.modebtn:hover { background: var(--card-hover); border-color: var(--border-hover); }
+.modebtn:active { transform: scale(.955, .9); }
+.modebtn.on { border-color: var(--accent); background: var(--accent-bg); color: var(--white); box-shadow: 0 10px 28px rgba(34,229,139,.16); }
+.modebtn.jelly { animation: jelly 560ms cubic-bezier(.34, 1.56, .64, 1); }
+
+.mini { position: relative; overflow: hidden; height: 128px; border-radius: 16px; border: 1px solid var(--border); background: #0B0E0D; margin-bottom: 12px; }
+.mini .mini-wall { position: absolute; inset: 0; background-image: radial-gradient(120% 130% at 15% 10%, #1f9e6b 0%, rgba(31,158,107,0) 55%), radial-gradient(100% 120% at 85% 20%, #2d6fd6 0%, rgba(45,111,214,0) 60%), linear-gradient(160deg, #0E1110, #12331f); opacity: 1; transition: opacity .5s ease; }
+.mini .mini-wall::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 70% 75%, rgba(34,229,139,.35), transparent 70%); animation: drift 7s ease-in-out infinite alternate; }
+.mini .mini-win { position: absolute; left: 16px; top: 20px; width: 148px; padding: 8px 10px; border-radius: 10px; background: rgba(21,26,24,.86); border: 1px solid rgba(34,229,139,.55); color: var(--white); font-size: 10px; letter-spacing: 1px; animation: floatwin 4.5s ease-in-out infinite alternate; transition: border-color .4s, background .4s; }
+.mini .mini-bar { position: absolute; left: 16px; right: 16px; bottom: 12px; height: 14px; border-radius: 8px; background: rgba(21,26,24,.7); border: 1px solid rgba(35,44,40,.9); }
+.mini.games .mini-wall { opacity: 0; }
+.mini.games .mini-wall::after { animation: none; }
+.mini.games .mini-win { animation: none; transform: translateY(0); border-color: var(--border); background: var(--card); }
+.mini.games .mini-bar { opacity: .35; }
+
+.modecard { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.modecard h3 { margin: 0 0 6px; color: var(--white); font-size: 22px; letter-spacing: 1px; }
+.modecard p { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
+.modecard .status { font-size: 12px; color: var(--text); margin-top: 10px; }
+.modecard .status b { color: var(--accent); }
+
+.presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.preset { min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; transition: transform .5s var(--jelly), border-color .2s, background .2s; }
+.preset:hover { transform: translateY(-2px); border-color: var(--border-hover); background: var(--card-hover); }
+.preset h3 { margin: 0 0 6px; color: var(--white); font-size: 14px; }
+.preset p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+.preset a { font-size: 11px; border: 1px solid var(--accent); border-radius: 8px; padding: 5px 10px; display: inline-block; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gallery > * { min-width: 0; }
+.gallery .shot img { border-radius: 10px; }
+.gallery .cap { color: var(--hint); font-size: 11px; margin-top: 6px; padding-left: 4px; }
+.gallery .shot:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+.steps { counter-reset: step; display: grid; gap: 10px; }
+.step { display: flex; gap: 12px; align-items: flex-start; }
+.step:before { counter-increment: step; content: counter(step); flex: 0 0 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); font-size: 12px; }
+.step div { flex: 1; color: var(--text); font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+.step b { color: var(--white); }
+
+.kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.sw { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 4px 7px; background: var(--card); }
+.sw i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(255,255,255,.15); }
+
+footer { border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--hint); font-size: 11px; }
+footer .wrap { display: flex; gap: 14px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+.social { display: flex; gap: 10px; flex-wrap: wrap; }
+.social a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; transition: transform .45s var(--jelly), background .2s, border-color .2s, color .2s; }
+.social a:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); text-decoration: none; transform: translateY(-2px); }
+.social a:active { transform: scale(.94, .9); }
+.social svg { width: 16px; height: 16px; fill: currentColor; display: block; flex: 0 0 auto; }
+
+@keyframes jelly {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.09, .9); }
+  40% { transform: scale(.93, 1.08); }
+  58% { transform: scale(1.04, .96); }
+  74% { transform: scale(.985, 1.015); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes blob {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 61% 39% / 45% 42% 58% 55%; }
+  50% { transform: translate3d(-24px, 18px, 0) rotate(14deg) scale(1.08); border-radius: 55% 45% 38% 62% / 52% 60% 40% 48%; }
+  100% { transform: translate3d(10px, -14px, 0) rotate(-10deg) scale(.95); border-radius: 38% 62% 55% 45% / 60% 46% 54% 40%; }
+}
+@keyframes drift {
+  0% { transform: translate3d(-8px, 6px, 0) scale(1); }
+  100% { transform: translate3d(14px, -8px, 0) scale(1.12); }
+}
+@keyframes floatwin {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+.video-wrapper { position: relative; width: 100%; max-width: 1040px; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.video-wrapper video { width: 100%; height: auto; display: block; }
+@media (max-width: 860px) {
+  .hero { padding: 40px 0 32px; }
+  .hero > .wrap, .switcher, .kit { grid-template-columns: minmax(0, 1fr); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .gallery, .presets { grid-template-columns: minmax(0, 1fr); }
+  .nav .links a { display: none; }
+  .wrap { padding: 0 16px; }
+  .blob { width: 280px; height: 280px; }
+  .video-wrapper { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><img src="assets/vecore.svg" alt="VECORE"><span>VECORE</span></a>
+    <span class="alpha">ALPHA</span>
+    <nav class="links" aria-label="Навигация">
+      <a href="#modes" data-ru="Режимы" data-en="Modes">Режимы</a>
+      <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
+      <a href="#commands" data-ru="Команды" data-en="Commands">Команды</a>
+      <a href="#install" data-ru="Установка" data-en="Install">Установка</a>
+      <a href="#screens" data-ru="Скриншоты" data-en="Screens">Скриншоты</a>
+      <a href="#press" data-ru="Пресс-кит" data-en="Press kit">Пресс-кит</a>
+      <button class="langbtn on" id="lang-ru" type="button" aria-pressed="true" data-ru="RU" data-en="RU">RU</button>
+      <button class="langbtn" id="lang-en" type="button" aria-pressed="false" data-ru="EN" data-en="EN">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="blob blob-a" aria-hidden="true"></div>
+  <div class="blob blob-b" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">GNOME · KDE PLASMA 6 · WAYLAND · v0.1.0-alpha</div>
+      <h1 data-ru="Выбери, как жить компу" data-en="Pick how your rig runs">Выбери, как жить компу</h1>
+      <p class="lead">
+        <span data-ru="Открытый твикер режимов рабочего стола в тёмно-зелёной палитре" data-en="Open desktop mode tweaker in a dark-green palette">Открытый твикер режимов рабочего стола в тёмно-зелёной палитре</span>
+        <code>#0E1110</code> + <code>#22E58B</code>.
+        <span data-ru="Два режима — ОБЫЧНЫЙ и ИГРЫ, локальный аудит без облачного ИИ, автопилот, темы, расширения и райс-паки. Только user-space, без sudo." data-en="Two modes — NORMAL and GAMES, a local audit with no cloud AI, autopilot, themes, extensions and rice packs. Strictly user-space, no sudo.">Два режима — ОБЫЧНЫЙ и ИГРЫ, локальный аудит без облачного ИИ, автопилот, темы, расширения и райс-паки. Только user-space, без sudo.</span>
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#install" data-ru="Установить" data-en="Install">Установить</a>
+        <a class="btn" href="#modes" data-ru="Попробовать переключатель" data-en="Try the switcher">Попробовать переключатель</a>
+      </div>
+      <div class="badges">
+        <span class="badge green">GPL-3.0</span>
+        <span class="badge">PySide6 · QML Basic</span>
+        <span class="badge">snapshots.json + rollback</span>
+        <span class="badge">RU / EN</span>
+        <span class="badge">--demo</span>
+      </div>
+    </div>
+    <div class="shot hero-shot">
+      <img src="screenshots/home.png" alt="VECORE: главный экран с карточками ОБЫЧНЫЙ и ИГРЫ">
+    </div>
+  </div>
+</section>
+
+<section id="promo" class="wrap">
+  <h2 data-ru="ПРОМО-РОЛИК" data-en="PROMO VIDEO">ПРОМО-РОЛИК</h2>
+  <p class="sub" data-ru="24 секунды «До / После»: тёмный рабочий стол → vecore preset games → статус ИГРЫ · PERFORMANCE." data-en="24 seconds Before / After: dark desktop → vecore preset games → GAMES · PERFORMANCE status.">24 секунды «До / После»: тёмный рабочий стол → vecore preset games → статус ИГРЫ · PERFORMANCE.</p>
+  <div class="video-wrapper">
+    <video controls poster="видосы/promo/vecore-promo-poster.png" width="1040" height="585">
+      <source src="видосы/promo/vecore-promo.mp4" type="video/mp4">
+      <span data-ru="Ваш браузер не поддерживает видео." data-en="Your browser does not support video.">Ваш браузер не поддерживает видео.</span>
+    </video>
+  </div>
+  <p style="margin-top:12px;color:var(--hint);font-size:11px;" data-ru="Скачать: " data-en="Download: ">Скачать: <a href="видосы/promo/vecore-promo.mp4" download>vecore-promo.mp4</a> · <a href="видосы/promo/vecore-promo-poster.png" download>постер</a></p>
+</section>
+
+<section id="modes" class="wrap">
+  <h2 data-ru="ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ" data-en="MODE SWITCHER">ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМОВ</h2>
+  <p class="sub" data-ru="Нажми «ОБЫЧНЫЙ» или «ИГРЫ» — карточка спружинит, а справа появится, что изменится и какие команды выполнит VECORE (dry-run)." data-en="Press NORMAL or GAMES — the card springs back and the right side shows what changes and the exact commands VECORE runs (dry-run).">Нажми «ОБЫЧНЫЙ» или «ИГРЫ» — карточка спружинит, а справа появится, что изменится и какие команды выполнит VECORE (dry-run).</p>
+  <div class="switcher">
+    <div>
+      <div class="modebtns">
+        <button class="modebtn on" id="mode-normal" type="button" aria-pressed="true" data-ru="ОБЫЧНЫЙ" data-en="NORMAL">ОБЫЧНЫЙ</button>
+        <button class="modebtn" id="mode-games" type="button" aria-pressed="false" data-ru="ИГРЫ" data-en="GAMES">ИГРЫ</button>
+      </div>
+      <div class="mini" id="mini" aria-hidden="true">
+        <div class="mini-wall"></div>
+        <div class="mini-win">VECORE</div>
+        <div class="mini-bar"></div>
+      </div>
+      <div class="modecard">
+        <h3 id="mode-title">ОБЫЧНЫЙ</h3>
+        <p id="mode-desc">Обои, эффекты и анимации включены, питание сбалансированное.</p>
+        <p id="mode-list">Живые обои · Анимации · Эффекты окон · Питание balanced</p>
+        <div class="status" id="mode-status" aria-live="polite">СЕЙЧАС: <b>ОБЫЧНЫЙ РЕЖИМ</b> · ПИТАНИЕ: BALANCED</div>
+      </div>
+    </div>
+    <pre class="cmd" id="mode-cmd"></pre>
+  </div>
+</section>
+
+<section id="features" class="wrap">
+  <h2 data-ru="ЧТО УМЕЕТ VECORE" data-en="WHAT VECORE DOES">ЧТО УМЕЕТ VECORE</h2>
+  <div class="grid">
+    <div class="card"><div class="ico" aria-hidden="true">◈</div><h3 data-ru="Всё в шести разделах" data-en="Six sections, zero clutter">Всё в шести разделах</h3><p data-ru="Основные, Визуал, Расширения (2 вкладки), Темы + райс-паки, Питание и игры, Аудит и автопилот." data-en="Home, Visual, Extensions (2 tabs), Themes + rice packs, Power &amp; gaming, Audit &amp; autopilot.">Основные, Визуал, Расширения (2 вкладки), Темы + райс-паки, Питание и игры, Аудит и автопилот.</p></div>
+    <div class="card"><div class="ico" aria-hidden="true">◎</div><h3 data-ru="Локальный аудит" data-en="Local audit">Локальный аудит</h3><p data-ru="Правила rules/*.json: что замечено, что улучшит, точная команда и откат. Три режима: советовать / спрашивать / автопилот." data-en="Rules in rules/*.json: observed, what improves, exact command and rollback. Three modes: advise / ask / autopilot.">Правила rules/*.json: что замечено, что улучшит, точная команда и откат. Три режима: советовать / спрашивать / автопилот.</p></div>
+    <div class="card"><div class="ico" aria-hidden="true">◆</div><h3 data-ru="Автопилот с гистерезисом" data-en="Autopilot with hysteresis">Автопилот с гистерезисом</h3><p data-ru="Реакция на Steam/игры/полноэкранные окна и батарею; задержка 3–5 с против мигания при Alt+Tab." data-en="Reacts to Steam/games/fullscreen windows and battery; 3–5 s delay against Alt+Tab flicker.">Реакция на Steam/игры/полноэкранные окна и батарею; задержка 3–5 с против мигания при Alt+Tab.</p></div>
+    <div class="card"><div class="ico" aria-hidden="true">◫</div><h3 data-ru="Расширения" data-en="Extensions">Расширения</h3><p data-ru="Установленные (user/system, prefs, флаг disable_in_game) и библиотека с проверкой shell-version и sha256; поэтапное включение с откатом." data-en="Installed (user/system, prefs, disable_in_game flag) and a library with shell-version + sha256 checks; staged enable with rollback.">Установленные (user/system, prefs, флаг disable_in_game) и библиотека с проверкой shell-version и sha256; поэтапное включение с откатом.</p></div>
+    <div class="card"><div class="ico" aria-hidden="true">◉</div><h3 data-ru="Темы и райс-паки" data-en="Themes &amp; rice packs">Темы и райс-паки</h3><p data-ru="Установка в ~/.local/share с проверкой sha256 и защитой от path traversal; фирменная тема VECORE и *.vecore.json паки." data-en="Install into ~/.local/share with sha256 and path-traversal protection; VECORE brand theme and *.vecore.json packs.">Установка в ~/.local/share с проверкой sha256 и защитой от path traversal; фирменная тема VECORE и *.vecore.json паки.</p></div>
+    <div class="card"><div class="ico" aria-hidden="true">⛨</div><h3 data-ru="Откат и самолечение" data-en="Rollback &amp; self-healing">Откат и самолечение</h3><p data-ru="snapshots.json до первой правки, флаг активной игровой сессии после сбоя, кнопка «Вернуть всё как было» и обезличенный отчёт." data-en="snapshots.json before the first change, active game session flag after a crash, Revert everything button and anonymized report.">snapshots.json до первой правки, флаг активной игровой сессии после сбоя, кнопка «Вернуть всё как было» и обезличенный отчёт.</p></div>
+  </div>
+</section>
+
+<section id="commands" class="wrap">
+  <h2 data-ru="ПРОЗРАЧНОСТЬ КОМАНД" data-en="COMMAND TRANSPARENCY">ПРОЗРАЧНОСТЬ КОМАНД</h2>
+  <p class="sub" data-ru="Никакой магии: каждое действие — обычная user-space команда, её видно в dry-run и можно выполнить руками." data-en="No magic: every action is a plain user-space command, visible in dry-run and reproducible by hand.">Никакой магии: каждое действие — обычная user-space команда, её видно в dry-run и можно выполнить руками.</p>
+  <div class="tabs" role="tablist" aria-label="Списки команд">
+    <button class="tab on" type="button" role="tab" aria-selected="true" data-group="cmd" data-target="cmd-gnome">GNOME</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-group="cmd" data-target="cmd-kde">KDE Plasma 6</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-group="cmd" data-target="cmd-power" data-ru="Питание" data-en="Power">Питание</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-group="cmd" data-target="cmd-audio" data-ru="Звук" data-en="Audio">Звук</button>
+  </div>
+  <pre class="cmd" data-panel="cmd" id="cmd-gnome"><span class="d"># Анимации, DND, обои Hanabi</span>
+gsettings set org.gnome.desktop.interface enable-animations false
+gsettings set org.gnome.desktop.notifications show-banners false
+gsettings set org.gnome.shell enabled-extensions "['hanabi-extension@jeffshee.github.io']"
+<span class="d"># Расширения: полный UUID, поочерёдно с проверкой статуса</span>
+gnome-extensions disable blur-my-shell@aunetx</pre>
+  <pre class="cmd hidden" data-panel="cmd" id="cmd-kde"><span class="d"># KDE Plasma 6</span>
+kwriteconfig6 --file kwinrc --group Plugins --key slide-effect false
+kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled false
+qdbus6 org.kde.KWin /KWin reconfigure
+kpackagetool6 --type=KWin/Script --list</pre>
+  <pre class="cmd hidden" data-panel="cmd" id="cmd-power"><span class="d"># Питание: автовыбор powerprofilesctl → tuned-adm → tlp</span>
+powerprofilesctl set performance
+tuned-adm profile throughput-performance
+<span class="d"># falcond (Nobara) активен? VECORE не перетирает его профиль</span>
+pgrep -x falcond</pre>
+  <pre class="cmd hidden" data-panel="cmd" id="cmd-audio"><span class="d"># Звук (PipeWire / WirePlumber)</span>
+systemctl --user restart wireplumber.service pipewire.service pipewire-pulse.service
+wpctl status
+wpctl set-default 56</pre>
+</section>
+
+<section id="install" class="wrap">
+  <h2 data-ru="УСТАНОВКА" data-en="INSTALL">УСТАНОВКА</h2>
+  <p class="sub" data-ru="Без sudo. Скрипт кладёт файлы в ~/.local и создаёт команду vecore и .desktop." data-en="No sudo. The script installs into ~/.local and creates the vecore command and a .desktop entry.">Без sudo. Скрипт кладёт файлы в ~/.local и создаёт команду vecore и .desktop.</p>
+  <div class="tabs" role="tablist" aria-label="Способы установки">
+    <button class="tab on" type="button" role="tab" aria-selected="true" data-group="inst" data-target="inst-script" data-ru="Скрипт" data-en="Script">Скрипт</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-group="inst" data-target="inst-fedora">Fedora / Nobara COPR</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-group="inst" data-target="inst-source" data-ru="Из исходников" data-en="From source">Из исходников</button>
+  </div>
+  <pre class="cmd" data-panel="inst" id="inst-script"><span class="c">git clone</span> https://github.com/VeCoreCorp/vecore.git ~/Projects/vecore
+<span class="c">cd</span> ~/Projects/vecore
+<span class="c">./install.sh</span>
+
+vecore              <span class="d"># открыть GUI</span>
+vecore --demo       <span class="d"># чистая картинка без имён и /home-путей</span>
+vecore preset games <span class="d"># применить пресет</span>
+vecore revert --all <span class="d"># вернуть всё как было</span></pre>
+  <pre class="cmd hidden" data-panel="inst" id="inst-fedora"><span class="d"># сборка RPM из packaging/vecore.spec (COPR / Nobara)</span>
+tar czf ~/rpmbuild/SOURCES/vecore-0.1.0.tar.gz --transform 's,^\.,vecore-0.1.0,' .
+rpmbuild -ba packaging/vecore.spec
+sudo dnf install ~/rpmbuild/RPMS/noarch/vecore-0.1.0-*.rpm
+
+<span class="d"># после публикации в COPR</span>
+sudo dnf copr enable &lt;you&gt;/vecore
+sudo dnf install vecore</pre>
+  <pre class="cmd hidden" data-panel="inst" id="inst-source">cd ~/Projects/vecore
+QT_QPA_PLATFORM="wayland;xcb" python3 vecore.py
+python3 vecore.py --demo
+python3 vecore.py audit --lang en</pre>
+  <div class="steps" style="margin-top:14px">
+    <div class="step"><div><b data-ru="Зависимости:" data-en="Dependencies:">Зависимости:</b> Python 3.10+, PySide6 (Qt 6 QML, Basic), gsettings / gnome-extensions (GNOME), kwriteconfig6 / qdbus6 / kpackagetool6 (KDE), powerprofilesctl / tuned-adm / tlp, wpctl.</div></div>
+    <div class="step"><div><b data-ru="Конфиг:" data-en="Config:">Конфиг:</b> <code>$XDG_CONFIG_HOME/vecore/</code> — snapshots.json, active-game-session.json, extensions_rules.json, packs/, rules/.</div></div>
+    <div class="step"><div><b data-ru="Хоткей:" data-en="Hotkey:">Хоткей:</b> GNOME/KDE → Пользовательские сочетания → <code>vecore preset games</code> (и отдельно <code>vecore preset normal</code>).</div></div>
+  </div>
+</section>
+
+<section id="screens" class="wrap">
+  <h2 data-ru="ЭКРАНЫ" data-en="SCREENS">ЭКРАНЫ</h2>
+  <div class="gallery">
+    <div><div class="shot"><img src="screenshots/home.png" alt="VECORE: главный экран"></div><div class="cap" data-ru="Основные · карточки режимов и строка статуса" data-en="Home · mode cards and status line">Основные · карточки режимов и строка статуса</div></div>
+    <div><div class="shot"><img src="screenshots/audit.png" alt="VECORE: аудит и автопилот"></div><div class="cap" data-ru="Аудит и автопилот · факты, режимы, рекомендации" data-en="Audit &amp; autopilot · facts, modes, recommendations">Аудит и автопилот · факты, режимы, рекомендации</div></div>
+    <div><div class="shot"><img src="screenshots/themes.png" alt="VECORE: темы и райс-паки"></div><div class="cap" data-ru="Темы · установленные, библиотека и райс-паки" data-en="Themes · installed, library and rice packs">Темы · установленные, библиотека и райс-паки</div></div>
+    <div><div class="shot"><img src="screenshots/extensions.png" alt="VECORE: расширения"></div><div class="cap" data-ru="Расширения · установленные и библиотека" data-en="Extensions · installed and library">Расширения · установленные и библиотека</div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 data-ru="РАЙС-ПАКИ" data-en="RICE PACKS">РАЙС-ПАКИ <code>*.vecore.json</code></h2>
+  <p class="sub" data-ru="Импорт: vecore pack import file.vecore.json или кнопка «Импорт .vecore.json» в разделе «Темы»." data-en="Import: vecore pack import file.vecore.json or the Import .vecore.json button in Themes.">Импорт: <code>vecore pack import file.vecore.json</code> или кнопка «Импорт .vecore.json» в разделе «Темы».</p>
+  <div class="presets">
+    <div class="preset"><h3>VECORE Brand</h3><p data-ru="Фирменная GTK-тема и цветовая схема #0E1110 + #22E58B." data-en="Signature GTK theme and color scheme #0E1110 + #22E58B.">Фирменная GTK-тема и цветовая схема #0E1110 + #22E58B.</p><a href="packs/vecore-brand.vecore.json" download data-ru="Скачать .vecore.json" data-en="Download .vecore.json">Скачать .vecore.json</a></div>
+    <div class="preset"><h3>Gaming Focus</h3><p data-ru="Максимум FPS: без обоев и эффектов, performance, DND, Proton Wayland." data-en="Max FPS: no wallpaper or effects, performance, DND, Proton Wayland.">Максимум FPS: без обоев и эффектов, performance, DND, Proton Wayland.</p><a href="packs/gaming-focus.vecore.json" download data-ru="Скачать .vecore.json" data-en="Download .vecore.json">Скачать .vecore.json</a></div>
+    <div class="preset"><h3>Quiet Laptop</h3><p data-ru="Тишина и экономия батареи для ноутбука." data-en="Quiet battery saving for a laptop.">Тишина и экономия батареи для ноутбука.</p><a href="packs/quiet-laptop.vecore.json" download data-ru="Скачать .vecore.json" data-en="Download .vecore.json">Скачать .vecore.json</a></div>
+    <div class="preset"><h3 data-ru="Формат" data-en="Format">Формат</h3><pre class="cmd" style="margin:0">{"format":"vecore-pack/v1","id":"…","tweaks":{…},"themes":{"install_apply":[…]},"extensions":{…}}</pre></div>
+  </div>
+</section>
+
+<section id="press" class="wrap">
+  <h2 data-ru="TIKTOK / ПРЕСС-КИТ" data-en="TIKTOK / PRESS KIT">TIKTOK / ПРЕСС-КИТ</h2>
+  <p class="sub" data-ru="Всё для коротких роликов «До / После»: логотип, палитра, слоганы, скриншоты и идеи." data-en="Everything for short Before / After clips: logo, palette, slogans, screenshots and ideas.">Всё для коротких роликов «До / После»: логотип, палитра, слоганы, скриншоты и идеи.</p>
+  <div class="kit">
+    <div class="card">
+      <h3 data-ru="Ассеты" data-en="Assets">Ассеты</h3>
+      <p><a href="assets/vecore.svg" download data-ru="Скачать логотип VECORE (SVG)" data-en="Download the VECORE logo (SVG)">Скачать логотип VECORE (SVG)</a> · <a href="screenshots/home.png" download>home.png</a> · <a href="screenshots/audit.png" download>audit.png</a></p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#0E1110"></i>#0E1110</span>
+        <span class="sw"><i style="background:#151A18"></i>#151A18</span>
+        <span class="sw"><i style="background:#232C28"></i>#232C28</span>
+        <span class="sw"><i style="background:#22E58B"></i>#22E58B</span>
+        <span class="sw"><i style="background:#8B9A93"></i>#8B9A93</span>
+      </div>
+      <p data-ru="Слоган RU: «Выбери, как жить компу». EN: “Pick how your rig runs”." data-en="Slogan RU: «Выбери, как жить компу». EN: “Pick how your rig runs”.">Слоган RU: <b>«Выбери, как жить компу»</b><br>EN: <b>“Pick how your rig runs”</b></p>
+    </div>
+    <div class="card">
+      <h3 data-ru="Сценарии" data-en="Scenarios">Сценарии</h3>
+      <p data-ru="15 сек «До / После»: 0–3 с тёмный рабочий стол → 3–6 с vecore preset games --dry-run → 6–9 с vecore preset games → 9–12 с статус «ИГРЫ · PERFORMANCE» → 12–15 с логотип и vecore --demo." data-en="15 s Before / After: 0–3 s dark desktop → 3–6 s vecore preset games --dry-run → 6–9 s vecore preset games → 9–12 s the GAMES · PERFORMANCE status → 12–15 s logo and vecore --demo.">15 сек «До / После»: 0–3 с тёмный рабочий стол → 3–6 с <code>vecore preset games --dry-run</code> → 6–9 с <code>vecore preset games</code> → 9–12 с статус «ИГРЫ · PERFORMANCE» → 12–15 с логотип и <code>vecore --demo</code>.</p>
+      <p style="margin-top:8px"><b>Хештеги:</b> #VECORE #Linux #GNOME #KDEPlasma #Nobara #Wayland #ricing #opensource</p>
+      <p style="margin-top:8px" data-ru="Для чистых кадров запускай vecore --demo — VECORE спрячет имя пользователя, /home/..., хост и локальные PCI-ID." data-en="For clean footage run vecore --demo — VECORE hides the username, /home/..., host and local PCI IDs.">Для чистых кадров запускай <code>vecore --demo</code> — VECORE спрячет имя пользователя, <code>/home/...</code>, хост и локальные PCI-ID.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>VECORE 1.0 · v0.1.0-alpha · GPL-3.0 · <a href="https://github.com/VeCoreCorp/vecore" target="_blank" rel="noopener">github.com/VeCoreCorp/vecore</a></span>
+    <div class="social" aria-label="Соцсети VECORE">
+      <a href="https://github.com/VeCoreCorp/vecore" target="_blank" rel="noopener" aria-label="GitHub VECORE" title="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <!-- YouTube и TikTok: добавить <a> с href, когда владелец пришлёт ссылки -->
+    </div>
+    <span>#0E1110 + #22E58B · Marvin · локальный аудит без облачного ИИ</span>
+  </div>
+</footer>
+
+<script>
+const MODES = {
+  normal: {
+    title: { ru: "ОБЫЧНЫЙ", en: "NORMAL" },
+    desc: {
+      ru: "Обои, эффекты и анимации включены, питание сбалансированное.",
+      en: "Wallpaper, effects and animations on, balanced power."
+    },
+    list: {
+      ru: "Живые обои · Анимации · Эффекты окон · Питание balanced",
+      en: "Live wallpaper · Animations · Window effects · Balanced power"
+    },
+    status: {
+      ru: "СЕЙЧАС: <b>ОБЫЧНЫЙ РЕЖИМ</b> · ПИТАНИЕ: BALANCED",
+      en: "NOW: <b>NORMAL MODE</b> · POWER: BALANCED"
+    },
+    cmd: "# vecore preset normal\ngsettings set org.gnome.desktop.interface enable-animations true\ngsettings set org.gnome.desktop.interface animation-speed 1.0\ngsettings set org.gnome.shell enabled-extensions \"['hanabi-extension@jeffshee.github.io', 'ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'clipboard-indicator@tudmotu.com', 'dash-to-dock@micxgx.gmail.com', 'blur-my-shell@aunetx', 'burn-my-windows@schneegans.github.com', 'tiling-assistant@leleat-on-github']\"\npowerprofilesctl set balanced"
+  },
+  games: {
+    title: { ru: "ИГРЫ", en: "GAMES" },
+    desc: {
+      ru: "Без живых обоев и эффектов, питание на максимум, уведомления скрыты.",
+      en: "No live wallpaper or effects, max power, notifications hidden."
+    },
+    list: {
+      ru: "Без обоев · Анимации выкл · Тяжёлые эффекты выкл · Питание performance",
+      en: "No wallpaper · Animations off · Heavy effects off · Performance power"
+    },
+    status: {
+      ru: "СЕЙЧАС: <b>ИГРОВОЙ РЕЖИМ</b> · ПИТАНИЕ: PERFORMANCE",
+      en: "NOW: <b>GAMES MODE</b> · POWER: PERFORMANCE"
+    },
+    cmd: "# vecore preset games\ngsettings set org.gnome.desktop.interface enable-animations false\ngsettings set org.gnome.desktop.interface animation-speed 0.5\ngsettings set org.gnome.desktop.notifications show-banners false\ngsettings set org.gnome.shell enabled-extensions \"['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'clipboard-indicator@tudmotu.com', 'dash-to-dock@micxgx.gmail.com', 'tiling-assistant@leleat-on-github']\"\npowerprofilesctl set performance\nwrite PROTON_ENABLE_WAYLAND=1 -> ~/.config/environment.d/60-vecore-proton.env"
+  }
+};
+
+let lang = "ru";
+let mode = "normal";
+
+function renderMode() {
+  const m = MODES[mode];
+  document.getElementById("mode-title").textContent = m.title[lang];
+  document.getElementById("mode-desc").textContent = m.desc[lang];
+  document.getElementById("mode-list").textContent = m.list[lang];
+  document.getElementById("mode-status").innerHTML = m.status[lang];
+  document.getElementById("mode-cmd").textContent = m.cmd;
+  document.getElementById("mode-normal").classList.toggle("on", mode === "normal");
+  document.getElementById("mode-games").classList.toggle("on", mode === "games");
+  document.getElementById("mode-normal").setAttribute("aria-pressed", mode === "normal" ? "true" : "false");
+  document.getElementById("mode-games").setAttribute("aria-pressed", mode === "games" ? "true" : "false");
+  document.getElementById("mini").classList.toggle("games", mode === "games");
+}
+
+function jelly(btn) {
+  btn.classList.remove("jelly");
+  void btn.offsetWidth;
+  btn.classList.add("jelly");
+}
+
+function setMode(next) {
+  mode = next;
+  renderMode();
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-ru]").forEach(el => {
+    const v = el.getAttribute("data-" + l);
+    if (v === null) return;
+    if (el.hasAttribute("data-html")) el.innerHTML = v;
+    else el.textContent = v;
+  });
+  document.getElementById("lang-ru").classList.toggle("on", l === "ru");
+  document.getElementById("lang-en").classList.toggle("on", l === "en");
+  document.getElementById("lang-ru").setAttribute("aria-pressed", l === "ru" ? "true" : "false");
+  document.getElementById("lang-en").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+  renderMode();
+}
+
+document.getElementById("mode-normal").addEventListener("click", function () {
+  jelly(this);
+  setMode("normal");
+});
+document.getElementById("mode-games").addEventListener("click", function () {
+  jelly(this);
+  setMode("games");
+});
+document.getElementById("lang-ru").addEventListener("click", () => setLang("ru"));
+document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const group = btn.dataset.group;
+    document.querySelectorAll('.tab[data-group="' + group + '"]').forEach(b => {
+      const active = b === btn;
+      b.classList.toggle("on", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll('[data-panel="' + group + '"]').forEach(p => {
+      p.classList.toggle("hidden", p.id !== btn.dataset.target);
+    });
+  });
+});
+
+renderMode();
+</script>
+</body>
+</html>

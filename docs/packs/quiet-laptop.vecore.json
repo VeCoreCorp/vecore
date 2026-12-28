@@ -1,0 +1,16 @@
+{
+  "format": "vecore-pack/v1",
+  "id": "quiet-laptop",
+  "name": {"ru": "Quiet Laptop", "en": "Quiet Laptop"},
+  "description": {"ru": "Для ноутбука: экономия энергии, минимум анимаций и уведомлений.", "en": "Laptop mode: power saving, minimal animations and notifications."},
+  "tweaks": {
+    "gnome.animations": false,
+    "gnome.hanabi": false,
+    "gnome.heavy_extensions": true,
+    "games.dnd": true,
+    "games.power_profile": "power-saver",
+    "games.proton_wayland": false
+  },
+  "themes": {},
+  "extensions": {}
+}

@@ -1,0 +1,12 @@
+{
+  "format": "vecore-pack/v1",
+  "id": "vecore-brand",
+  "name": {"ru": "VECORE Brand", "en": "VECORE Brand"},
+  "description": {"ru": "Фирменный стиль: тёмно-зелёная GTK-тема и цветовая схема #0E1110 + #22E58B.", "en": "Signature style: dark-green GTK theme and #0E1110 + #22E58B color scheme."},
+  "tweaks": {
+    "gnome.animations": true,
+    "games.dnd": false
+  },
+  "themes": {"install_apply": ["vecore-brand", "vecore-brand-color"]},
+  "extensions": {}
+}

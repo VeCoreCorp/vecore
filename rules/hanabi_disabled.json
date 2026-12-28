@@ -1,0 +1,14 @@
+{
+  "id": "vecore.hanabi.off",
+  "category": "visual",
+  "de": ["gnome"],
+  "tweak": "gnome.hanabi",
+  "severity": "info",
+  "title": {"ru": "Живые обои Hanabi выключены", "en": "Hanabi live wallpaper is off"},
+  "observed": {"ru": "Видеообои не активны — расширение Hanabi не в списке включённых.", "en": "Video wallpaper is inactive — Hanabi is not in enabled extensions."},
+  "gain": {"ru": "Живой фон рабочего стола (в играх отключается автоматически).", "en": "Living wallpaper (auto-disabled in games mode)."},
+  "condition": {"tweak": "gnome.hanabi", "equals": false, "tool": "gnome-extensions"},
+  "apply": {"tweak": "gnome.hanabi", "value": true},
+  "revert": {"tweak": "gnome.hanabi", "value": false},
+  "tags": ["visual", "extension"]
+}

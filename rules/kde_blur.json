@@ -1,0 +1,14 @@
+{
+  "id": "vecore.kde.blur.on",
+  "category": "visual",
+  "de": ["kde"],
+  "tweak": "kde.blur",
+  "severity": "warning",
+  "title": {"ru": "Размытие окон включено в играх", "en": "Window blur is on during games"},
+  "observed": {"ru": "Эффект blur за панелями и окнами активен и не отключается в играх.", "en": "Blur behind panels and windows is active and never turns off in games."},
+  "gain": {"ru": "Больше FPS в играх за счёт отключения размытия.", "en": "More FPS in games by disabling blur."},
+  "condition": {"tweak": "kde.blur", "equals": true},
+  "apply": {"tweak": "kde.blur", "value": false},
+  "revert": {"tweak": "kde.blur", "value": true},
+  "tags": ["kde", "games"]
+}

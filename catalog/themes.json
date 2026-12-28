@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "comment": "Курируемый каталог тем VECORE. Установка строго в ~/.local/share, без sudo; для архивов обязателен sha256.",
+  "themes": [
+    {
+      "id": "vecore-brand",
+      "name": {"ru": "VECORE Brand (GTK)", "en": "VECORE Brand (GTK)"},
+      "type": "gtk",
+      "de": ["gnome"],
+      "license": "MIT",
+      "author": "VECORE",
+      "repo_file": "assets/themes/vecore-brand.zip",
+      "download": "",
+      "sha256": "16e567d3d9abad6890a09195a24f33540dee98fc649c98487fc9ad62407b1dd6",
+      "target": "themes",
+      "folder": "Vecore-Brand",
+      "settings": {"gtk-theme": "Vecore-Brand"},
+      "notes": {
+        "ru": "Фирменная тёмно-зелёная тема: #0E1110, #151A18, #22E58B.",
+        "en": "Signature dark-green theme: #0E1110, #151A18, #22E58B."
+      }
+    },
+    {
+      "id": "vecore-brand-color",
+      "name": {"ru": "VECORE Brand: цветовая схема", "en": "VECORE Brand: color scheme"},
+      "type": "color-scheme",
+      "de": ["any"],
+      "license": "MIT",
+      "author": "VECORE",
+      "repo_file": "",
+      "download": "",
+      "sha256": "",
+      "target": "color-schemes",
+      "folder": "VecoreGreen.colors",
+      "inline": "palette",
+      "settings": {"ColorScheme": "VecoreGreen", "color-scheme": "prefer-dark"},
+      "notes": {
+        "ru": "Схема #0E1110 + #22E58B для KDE и GNOME; генерируется на месте без сети.",
+        "en": "Scheme #0E1110 + #22E58B for KDE and GNOME; generated locally, no network."
+      }
+    },
+    {
+      "id": "breeze-dark",
+      "name": {"ru": "Breeze Dark (Plasma, уже в системе)", "en": "Breeze Dark (Plasma, preinstalled)"},
+      "type": "plasma",
+      "de": ["kde"],
+      "license": "LGPL-3.0",
+      "author": "KDE",
+      "repo_file": "",
+      "download": "",
+      "sha256": "",
+      "target": "plasma",
+      "folder": "",
+      "preinstalled": true,
+      "settings": {"ColorScheme": "BreezeDark", "LookAndFeelPackage": "org.kde.breezedark.desktop"},
+      "notes": {
+        "ru": "Стандартная тёмная схема Plasma.",
+        "en": "Standard dark Plasma scheme."
+      }
+    }
+  ]
+}

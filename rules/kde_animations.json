@@ -1,0 +1,14 @@
+{
+  "id": "vecore.kde.animations.off",
+  "category": "visual",
+  "de": ["kde"],
+  "tweak": "kde.animations",
+  "severity": "info",
+  "title": {"ru": "Анимации окон KDE выключены", "en": "KDE window animations are off"},
+  "observed": {"ru": "Эффект анимации окон Plasma отключён.", "en": "Plasma window animation effect is disabled."},
+  "gain": {"ru": "Плавные анимации окон Plasma в обычном режиме.", "en": "Smooth Plasma window animations in normal mode."},
+  "condition": {"tweak": "kde.animations", "equals": false},
+  "apply": {"tweak": "kde.animations", "value": true},
+  "revert": {"tweak": "kde.animations", "value": false},
+  "tags": ["kde", "visual"]
+}

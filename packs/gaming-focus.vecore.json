@@ -1,0 +1,17 @@
+{
+  "format": "vecore-pack/v1",
+  "id": "gaming-focus",
+  "name": {"ru": "Gaming Focus", "en": "Gaming Focus"},
+  "description": {"ru": "Максимум FPS: без обоев и эффектов, производительность, «Не беспокоить», Proton Wayland.", "en": "Max FPS: no wallpaper/effects, performance power, Do Not Disturb, Proton Wayland."},
+  "tweaks": {
+    "gnome.animations": false,
+    "gnome.hanabi": false,
+    "gnome.heavy_extensions": true,
+    "games.dnd": true,
+    "games.power_profile": "performance",
+    "games.proton_wayland": true
+  },
+  "themes": {},
+  "extensions": {},
+  "session_flag": true
+}

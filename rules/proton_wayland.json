@@ -1,0 +1,14 @@
+{
+  "id": "vecore.proton_wayland.off",
+  "category": "gaming",
+  "de": ["any"],
+  "tweak": "games.proton_wayland",
+  "severity": "info",
+  "title": {"ru": "Proton ещё не через нативный Wayland", "en": "Proton is not on native Wayland yet"},
+  "observed": {"ru": "Переменная PROTON_ENABLE_WAYLAND=1 не задана.", "en": "PROTON_ENABLE_WAYLAND=1 is not set."},
+  "gain": {"ru": "Steam Proton на нативном Wayland: меньше задержка ввода, чётче картинка.", "en": "Steam Proton on native Wayland: lower input latency, sharper picture."},
+  "condition": {"tweak": "games.proton_wayland", "equals": false, "session": "wayland"},
+  "apply": {"tweak": "games.proton_wayland", "value": true},
+  "revert": {"tweak": "games.proton_wayland", "value": false},
+  "tags": ["gaming", "wayland"]
+}

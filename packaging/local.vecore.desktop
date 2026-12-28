@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=VECORE
+Name[ru]=VECORE
+Comment=Dark-green desktop mode tweaker for GNOME and KDE Plasma
+Comment[ru]=Твикер режимов рабочего стола для GNOME и KDE Plasma
+Exec=vecore
+Icon=local.vecore
+Terminal=false
+Categories=Utility;Settings;
+StartupNotify=true
+StartupWMClass=local.vecore

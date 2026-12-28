@@ -1,0 +1,14 @@
+{
+  "id": "vecore.power.balanced",
+  "category": "power",
+  "de": ["any"],
+  "tweak": "games.power_profile",
+  "severity": "info",
+  "title": {"ru": "Питание в режиме balanced", "en": "Power is set to balanced"},
+  "observed": {"ru": "Профиль питания balanced — оптимален для обычной работы.", "en": "Power profile is balanced — good for everyday use."},
+  "gain": {"ru": "Максимальная производительность в играх и тяжёлых задачах.", "en": "Maximum performance in games and heavy tasks."},
+  "condition": {"tweak": "games.power_profile", "equals": "balanced", "no_falcond": true},
+  "apply": {"tweak": "games.power_profile", "value": "performance"},
+  "revert": {"tweak": "games.power_profile", "value": "balanced"},
+  "tags": ["power", "performance"]
+}

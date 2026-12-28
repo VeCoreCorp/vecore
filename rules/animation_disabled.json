@@ -1,0 +1,14 @@
+{
+  "id": "vecore.animations.off",
+  "category": "visual",
+  "de": ["gnome"],
+  "tweak": "gnome.animations",
+  "severity": "info",
+  "title": {"ru": "Анимации интерфейса выключены", "en": "Interface animations are off"},
+  "observed": {"ru": "Анимации GNOME выключены — рабочее пространство выглядит резче.", "en": "GNOME animations are off — the desktop feels abrupt."},
+  "gain": {"ru": "Плавные переходы окон и рабочего стола в обычной работе.", "en": "Smooth window and desktop transitions in everyday use."},
+  "condition": {"tweak": "gnome.animations", "equals": false},
+  "apply": {"tweak": "gnome.animations", "value": true},
+  "revert": {"tweak": "gnome.animations", "value": false},
+  "tags": ["visual", "smooth"]
+}

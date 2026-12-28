@@ -1,0 +1,14 @@
+{
+  "id": "vecore.dnd.off",
+  "category": "gaming",
+  "de": ["gnome"],
+  "tweak": "games.dnd",
+  "severity": "warning",
+  "title": {"ru": "Уведомления не скрываются в играх", "en": "Notifications are not hidden in games"},
+  "observed": {"ru": "Баннеры уведомлений включены и будут перекрывать игру.", "en": "Notification banners are on and will pop over games."},
+  "gain": {"ru": "«Не беспокоить» включается в игровом режиме — ничего не всплывает.", "en": "Do Not Disturb turns on in games mode — nothing pops up."},
+  "condition": {"tweak": "games.dnd", "equals": false},
+  "apply": {"tweak": "games.dnd", "value": true},
+  "revert": {"tweak": "games.dnd", "value": false},
+  "tags": ["gaming", "notifications"]
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Режим: Игры
+Name[en]=Mode: Games
+Comment=Отключить обои и эффекты, включить производительность
+Exec=/home/bobrkurva/.local/bin/switch-mode games
+Icon=applications-games
+Terminal=false
+Categories=Utility;

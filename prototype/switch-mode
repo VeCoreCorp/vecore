@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Переключение режимов рабочего стола:
+#   normal — обои, эффекты, анимации (повседневный)
+#   games  — всё под игры: живые обои и эффекты выключены, питание на максимум
+set -euo pipefail
+
+NORMAL_EXTS="['hanabi-extension@jeffshee.github.io', 'ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'clipboard-indicator@tudmotu.com', 'dash-to-dock@micxgx.gmail.com', 'blur-my-shell@aunetx', 'burn-my-windows@schneegans.github.com', 'dynamic-music-pill@andbal', 'live-lockscreen@nick-redwill', 'tiling-assistant@leleat-on-github', 'compiz-windows-effect@hermes83.github.com']"
+GAMES_EXTS="['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'clipboard-indicator@tudmotu.com', 'dash-to-dock@micxgx.gmail.com', 'tiling-assistant@leleat-on-github']"
+
+mode="${1:-}"
+case "$mode" in
+  normal|обычный)
+    gsettings set org.gnome.shell enabled-extensions "$NORMAL_EXTS"
+    gsettings set org.gnome.desktop.interface enable-animations true
+    powerprofilesctl set balanced 2>/dev/null || true
+    notify-send "Режим: Обычный" "Обои, эффекты и анимации включены" 2>/dev/null || true
+    echo "Включён режим: обычный"
+    ;;
+  games|игры)
+    gsettings set org.gnome.shell enabled-extensions "$GAMES_EXTS"
+    gsettings set org.gnome.desktop.interface enable-animations false
+    powerprofilesctl set performance 2>/dev/null || true
+    notify-send "Режим: Игры" "Обои и эффекты выключены, питание на максимум" 2>/dev/null || true
+    echo "Включён режим: игры"
+    ;;
+  *)
+    echo "Использование: $0 normal|games" >&2
+    exit 1
+    ;;
+esac

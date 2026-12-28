@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Режим: Обычный
+Name[en]=Mode: Normal
+Comment=Включить обои, эффекты и анимации
+Exec=/home/bobrkurva/.local/bin/switch-mode normal
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Utility;

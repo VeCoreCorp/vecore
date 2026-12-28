@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "comment": "Курируемый каталог расширений VECORE: shell-version, sha256, группы.",
+  "groups": [
+    {"id": "dock", "name": {"ru": "Док и панель", "en": "Dock & panel"}},
+    {"id": "windows", "name": {"ru": "Окна и тайлинг", "en": "Windows & tiling"}},
+    {"id": "blur", "name": {"ru": "Размытие и стиль", "en": "Blur & style"}},
+    {"id": "games", "name": {"ru": "Для игр", "en": "For games"}},
+    {"id": "demo", "name": {"ru": "Примеры", "en": "Examples"}}
+  ],
+  "extensions": [
+    {
+      "id": "dash-to-dock@micxgx.gmail.com",
+      "type": "gnome",
+      "de": ["gnome"],
+      "group": "dock",
+      "name": {"ru": "Dash to Dock", "en": "Dash to Dock"},
+      "description": {"ru": "Док с настройкой автоскрытия и иконок.", "en": "Customizable dock with autohide."},
+      "shell_version": ["45", "46", "47", "48", "49", "50"],
+      "url": "https://extensions.gnome.org/extension/307/dash-to-dock/",
+      "download": "",
+      "sha256": "",
+      "preinstalled": true
+    },
+    {
+      "id": "tiling-assistant@leleat-on-github",
+      "type": "gnome",
+      "de": ["gnome"],
+      "group": "windows",
+      "name": {"ru": "Tiling Assistant", "en": "Tiling Assistant"},
+      "description": {"ru": "Расширенный тайлинг окон.", "en": "Extended window tiling."},
+      "shell_version": ["45", "46", "47", "48", "49", "50"],
+      "url": "https://extensions.gnome.org/extension/3733/tiling-assistant/",
+      "download": "",
+      "sha256": "",
+      "preinstalled": true
+    },
+    {
+      "id": "blur-my-shell@aunetx",
+      "type": "gnome",
+      "de": ["gnome"],
+      "group": "blur",
+      "name": {"ru": "Blur my Shell", "en": "Blur my Shell"},
+      "description": {"ru": "Размытие панели и обзора. Гасится в играх.", "en": "Blur for panel and overview. Disabled in games."},
+      "shell_version": ["45", "46", "47", "48", "49", "50"],
+      "url": "https://extensions.gnome.org/extension/3193/blur-my-shell/",
+      "download": "",
+      "sha256": "",
+      "disable_in_game": true,
+      "preinstalled": true
+    },
+    {
+      "id": "hanabi-extension@jeffshee.github.io",
+      "type": "gnome",
+      "de": ["gnome"],
+      "group": "blur",
+      "name": {"ru": "Hanabi живые обои", "en": "Hanabi live wallpaper"},
+      "description": {"ru": "Видеообои рабочего стола.", "en": "Video wallpapers."},
+      "shell_version": ["45", "46", "47", "48", "49", "50"],
+      "url": "https://extensions.gnome.org/extension/4290/hanabi/",
+      "download": "",
+      "sha256": "",
+      "disable_in_game": true,
+      "preinstalled": true
+    },
+    {
+      "id": "clipboard-indicator@tudmotu.com",
+      "type": "gnome",
+      "de": ["gnome"],
+      "group": "games",
+      "name": {"ru": "Clipboard Indicator", "en": "Clipboard Indicator"},
+      "description": {"ru": "История буфера обмена.", "en": "Clipboard history."},
+      "shell_version": ["45", "46", "47", "48", "49", "50"],
+      "url": "https://extensions.gnome.org/extension/779/clipboard-indicator/",
+      "download": "",
+      "sha256": "",
+      "preinstalled": true
+    },
+    {
+      "id": "vecore-sandbox@local",
+      "type": "gnome",
+      "de": ["gnome"],
+      "group": "demo",
+      "name": {"ru": "VECORE Sandbox (пример)", "en": "VECORE Sandbox (example)"},
+      "description": {"ru": "Локальный архив-пример для проверки установки из каталога.", "en": "Local example archive for catalog install test."},
+      "shell_version": ["45", "46", "47", "48", "49", "50"],
+      "url": "",
+      "repo_file": "assets/extensions/vecore-sandbox.zip",
+      "download": "",
+      "sha256": "8c73d32f31ea617dbb0e9eaea78cb5e427d7687223e46d7f21d0373e3edcc8a3",
+      "preinstalled": false
+    },
+    {
+      "id": "org.kde.kwin.scripts.example",
+      "type": "kwin",
+      "de": ["kde"],
+      "group": "windows",
+      "name": {"ru": "Пример KWin-скрипта", "en": "Example KWin script"},
+      "description": {"ru": "Заглушка каталога: менеджер работает через kpackagetool6.", "en": "Catalog stub: managed via kpackagetool6."},
+      "shell_version": ["6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8"],
+      "url": "https://store.kde.org/",
+      "download": "",
+      "sha256": "",
+      "preinstalled": false
+    }
+  ]
+}

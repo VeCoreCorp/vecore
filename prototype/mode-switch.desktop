@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Переключатель режимов
+Name[en]=Mode Switch
+Comment=Режим Обычный / Игры
+Exec=/usr/bin/python3 /home/bobrkurva/.local/share/modeswitch/modeswitch.py
+Icon=applications-games
+Terminal=false
+Categories=Utility;
+StartupNotify=true

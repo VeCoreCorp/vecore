@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "comment": "Курируемая библиотека райс-паков VECORE (*.vecore.json).",
+  "packs": [
+    {"id": "vecore-brand", "file": "packs/vecore-brand.vecore.json"},
+    {"id": "gaming-focus", "file": "packs/gaming-focus.vecore.json"},
+    {"id": "quiet-laptop", "file": "packs/quiet-laptop.vecore.json"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vecore.animation_speed.fast",
+  "category": "visual",
+  "de": ["gnome"],
+  "tweak": "gnome.animation_speed",
+  "severity": "info",
+  "title": {"ru": "Скорость анимаций можно ускорить", "en": "Animation speed can be faster"},
+  "observed": {"ru": "Включена обычная скорость анимаций (animation-speed = 1.0).", "en": "Normal animation speed is active (animation-speed = 1.0)."},
+  "gain": {"ru": "Более быстрые переходы при сохранении самих анимаций.", "en": "Faster transitions while keeping animations on."},
+  "condition": {"tweak": "gnome.animation_speed", "equals": "normal"},
+  "apply": {"tweak": "gnome.animation_speed", "value": "fast"},
+  "revert": {"tweak": "gnome.animation_speed", "value": "normal"},
+  "tags": ["visual", "speed"]
+}

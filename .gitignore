@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local runtime data
+snapshots.json
+active-game-session.json
+autopilot.pid
+*.vecore.local.json
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/
+*.rpm
+*.src.rpm
+*.AppImage
+*.deb
+*.pkg.tar.zst
+rpmbuild/
+SOURCES/
+SRPMS/
+RPMS/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Website cache
+docs/.cache/

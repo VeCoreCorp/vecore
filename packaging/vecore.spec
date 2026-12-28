@@ -4,7 +4,7 @@ Release:        0.1.alpha%{?dist}
 Summary:        Dark-green desktop mode tweaker for GNOME and KDE Plasma (Wayland)
 
 License:        GPL-3.0-only
-URL:            https://github.com/godgul123123-bit/vecore
+URL:            https://github.com/VeCoreCorp/vecore
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 

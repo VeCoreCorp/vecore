@@ -23,7 +23,7 @@ VECORE переключает пресеты «ОБЫЧНЫЙ / ИГРЫ», да
 ## Установка и запуск
 
 ```bash
-git clone https://github.com/godgul123123-bit/vecore.git ~/Projects/vecore
+git clone https://github.com/VeCoreCorp/vecore.git ~/Projects/vecore
 cd ~/Projects/vecore
 ./install.sh                 # в ~/.local, без sudo; создаёт команду `vecore` и .desktop
 
